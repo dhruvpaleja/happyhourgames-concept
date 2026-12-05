@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Sort, playable (concept by Dhruv Paleja)</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2b6fb8;--sky:#3d8fe0;--sand:#f8e7c2;--green:#3fae22;--ink:#2a2118;--muted:#6b5a44;--line:#eadcc2;--r:20px}
+*{box-sizing:border-box}
+body{margin:0;background:#fffdf8;color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.top{background:var(--sky);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:9px}
+.hero{padding:52px 0 18px;text-align:center}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.05;letter-spacing:-.02em;font-weight:900;margin:0 auto 14px;max-width:880px;color:var(--blue)}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:660px;margin:0 auto}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;padding:34px 0 56px}
+.side{text-align:center}
+.label{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.label.b{background:#f1e9da;color:var(--muted)}.label.a{background:var(--green);color:#fff}
+.phone{width:300px;max-width:100%;height:600px;margin:0 auto;border-radius:40px;border:10px solid #1d1a16;overflow:hidden;background:#000;box-shadow:0 30px 60px -25px rgba(60,40,10,.45)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.cap{font-size:14px;color:var(--muted);margin:14px auto 0;max-width:310px}
+.arrow{font-size:40px;font-weight:900;color:var(--green)}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px;color:var(--blue)}
+.sub{color:var(--muted);font-size:17px;max-width:720px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .n{font-size:12px;font-weight:900;color:var(--green);letter-spacing:.08em;text-transform:uppercase}
+.card h3{margin:6px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px}
+.num{background:var(--sand);border-radius:16px;padding:18px}
+.num b{font-size:34px;display:block;line-height:1;color:var(--blue)}
+.num span{font-size:14px;color:var(--muted)}
+.who{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.who ul{margin:0;padding-left:18px}.who li{margin:6px 0}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:14px;box-shadow:0 5px 0 #2a7c14}
+footer{padding:30px 0 60px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media (max-width:860px){.ba{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.grid,.nums,.who{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">A concept for Happy Hour Games · made by Dhruv Paleja · 5 Dec 2026</div>
+<div class="wrap">
+  <div class="hero">
+    <h1>Your players pour water.<br>Now your ads let them.</h1>
+    <p>A working Travel Sort playable ad: tutorial hand, real pours, a win in about 8 moves, and an end card to the store. One HTML file, MRAID-ready for AppLovin and Unity. Play it on the right.</p>
+  </div>
+
+  <div class="ba">
+    <div class="side">
+      <span class="label b">Before · App Store screenshot 1</span>
+      <div class="phone"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/79/5d/f5795d3d-9c09-0305-2032-a1fc17d7b926/Travel_Sort_SS_V9_01_jade_EN_260911.jpg/600x1300bb.jpg" alt="Travel Sort App Store screenshot"></div>
+      <p class="cap">A great still. A player sees the game, but can't touch it.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="side">
+      <span class="label a">After · tap a bottle, then another</span>
+      <div class="phone"><iframe src="playable.html" title="Travel Sort playable ad concept"></iframe></div>
+      <p class="cap">Built from scratch in your look: sand, glass bottles, your four colours, a green CTA. <a href="playable.html">Open full screen</a>.</p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Why now</h2>
+    <p class="sub">Two games live, a UA hire open, and the creative work in the job post is the part that scales with people outside Singapore.</p>
+    <div class="nums">
+      <div class="num"><b>22,942</b><span>US App Store ratings for Travel Sort (4.7★) in 13 months</span></div>
+      <div class="num"><b>443</b><span>US ratings for Garden Sort since its 2 Nov launch: a second game that needs creatives</span></div>
+      <div class="num"><b>0</b><span>active Meta ads for Travel Sort today. Your spend sits on the networks where playables run.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What's in the playable</h2>
+    <div class="grid">
+      <div class="card"><div class="n">Hook</div><h3>Hand on the first move</h3><p>A tapping hand shows the opening pour, so the first touch happens in under 2 seconds.</p></div>
+      <div class="card"><div class="n">Win</div><h3>An 8-move level</h3><p>Mixed enough to feel like a puzzle, short enough to finish inside an ad. Solver-checked: the shortest solution is 8 moves.</p></div>
+      <div class="card"><div class="n">Store</div><h3>Two exits</h3><p>Win: 3 stars and “Play Travel Sort”. Stuck after 16 moves or 45 seconds: “Undo, Shuffle and Extra Bottle are waiting”. Both call mraid.open.</p></div>
+    </div>
+    <p class="sub" style="margin-top:22px">Next variants worth testing: a near-fail start (“Only 1 move left!”), a Garden Sort reskin, and a 15-second video cut of the same level for TikTok and Meta.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap who">
+    <div>
+      <h2>Who built this</h2>
+      <p class="sub" style="margin-bottom:16px">Dhruv Paleja. I build playables and edit video ads, remote from India (2.5 hours behind Singapore). Your UA role is on-site, so I'm offering the creative side as a freelancer: a weekly batch of playables and video ads, briefed off your campaign data.</p>
+      <a class="btn" href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a>
+    </div>
+    <div class="card">
+      <h3>Proof</h3>
+      <ul>
+        <li>5 years building with TypeScript, React and Node; this playable is plain HTML, CSS and JS.</li>
+        <li>2 years editing short-form: Premiere Pro, DaVinci Resolve, CapCut.</li>
+        <li>Meta and Google ads, hands-on.</li>
+        <li>Can start immediately.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>Unsolicited concept by Dhruv Paleja, not affiliated with Happy Hour Games. The playable is original code; the App Store screenshot and app icon are Happy Hour Games' own, loaded from Apple, and used only to show the idea. Ratings from the App Store on 5 Dec 2026. Travel Sort and Garden Sort are trademarks of their owner.</footer>
+</div>
+</body>
+</html>

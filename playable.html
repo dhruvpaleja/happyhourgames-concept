@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>Travel Sort playable ad (concept)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
+body{background:linear-gradient(180deg,#f8e7c2 0%,#f1d8a4 62%,#e9c989 100%);position:relative}
+.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.coins{background:#fff7e6;border:3px solid #c99a4a;border-radius:999px;padding:4px 14px 4px 6px;font-weight:900;color:#5b3a12;display:flex;gap:6px;align-items:center;font-size:17px}
+.coin{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe680,#f5b400 60%,#c98500);border:2px solid #b07400;display:grid;place-items:center;font-size:13px;color:#7a4b00}
+.lvl{background:#3d8fe0;color:#fff;border-radius:12px;padding:6px 12px;font-weight:900;box-shadow:0 4px 0 #2563a8;font-size:15px}
+.title{position:absolute;top:66px;width:100%;text-align:center;font-weight:900;font-size:24px;color:#fff;text-shadow:0 3px 0 #2b6fb8,0 0 2px #2b6fb8;letter-spacing:.5px;z-index:2}
+.board{position:absolute;left:0;right:0;top:112px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;align-items:end;justify-items:center;padding:0 18px}
+.bottle{position:relative;width:60px;height:min(170px,26vh);cursor:pointer;transition:transform .22s ease;z-index:1}
+.bottle .glass{position:absolute;inset:0;border:3px solid rgba(255,255,255,.95);border-top:none;border-radius:6px 6px 30px 30px;background:rgba(255,255,255,.28);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(120,160,200,.25),0 6px 14px rgba(120,80,20,.18)}
+.bottle .neck{position:absolute;top:-16px;left:14px;width:36px;height:18px;border:3px solid rgba(255,255,255,.95);border-bottom:none;border-radius:6px 6px 0 0;background:rgba(255,255,255,.28)}
+.bottle .shine{position:absolute;left:8px;top:14px;width:7px;bottom:24px;border-radius:6px;background:rgba(255,255,255,.55);z-index:2}
+.seg{position:absolute;left:0;right:0;height:25%;transition:bottom .25s ease,height .25s ease,opacity .2s}
+.seg::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:rgba(255,255,255,.28)}
+.bottle.sel{transform:translateY(-26px)}
+.bottle.done .glass{box-shadow:0 0 0 4px #ffe066,0 0 18px #ffd000}
+.c0{background:#2f6ae8}.c1{background:#e6382f}.c2{background:#f6c21c}.c3{background:#55c13b}
+.stream{position:absolute;width:8px;border-radius:4px;z-index:5;pointer-events:none;opacity:0;transition:opacity .1s}
+.sea{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,#5cc8f2,#2b9be0);border-radius:50% 50% 0 0/30px 30px 0 0}
+.cta{white-space:nowrap;position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#7bdc4a,#3fae22);color:#fff;font-weight:900;font-size:22px;padding:14px 34px;border-radius:18px;border:none;box-shadow:0 6px 0 #2a7c14;letter-spacing:.5px;animation:pulse 1.4s infinite;z-index:6;text-shadow:0 2px 0 #2a7c14}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+.hand{position:absolute;font-size:46px;z-index:7;pointer-events:none;transition:left .6s ease,top .6s ease;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.hand.tap{animation:tap .9s infinite}
+@keyframes tap{50%{transform:translateY(10px) scale(.9)}}
+.end{position:absolute;inset:0;background:rgba(20,40,80,.55);display:none;align-items:center;justify-content:center;z-index:9}
+.end.show{display:flex}
+.card{background:linear-gradient(180deg,#fffaf0,#ffe9bf);border:4px solid #fff;border-radius:28px;padding:26px 22px 24px;width:86%;max-width:340px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.card img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.card h2{margin:12px 0 4px;color:#2b6fb8;font-size:26px}
+.card p{margin:0 0 16px;color:#6b4b1e;font-size:15px}
+.card .stars{font-size:30px;letter-spacing:4px;margin-top:6px}
+.card button{white-space:nowrap;background:linear-gradient(180deg,#7bdc4a,#3fae22);color:#fff;font-weight:900;font-size:21px;padding:14px 30px;border-radius:16px;border:none;box-shadow:0 6px 0 #2a7c14;width:100%}
+.tag{position:absolute;bottom:4px;width:100%;text-align:center;font-size:9px;color:rgba(255,255,255,.85);z-index:6;font-family:system-ui,sans-serif}
+.confetti{position:absolute;width:10px;height:14px;z-index:10;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="hud"><div class="coins"><div class="coin">$</div><span id="coins">2026</span></div><div class="lvl">LEVEL 7</div></div>
+<div class="title" id="title">Sort the water!</div>
+<div class="board" id="board"></div>
+<div class="sea"></div>
+<button class="cta" id="cta">PLAY FREE</button>
+<div class="hand tap" id="hand">👆</div>
+<div class="stream" id="stream"></div>
+<div class="end" id="end"><div class="card">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/87/20/c0/8720c029-47d4-898a-8ced-166eae1cd5f5/AppIcon-0-0-1x_U007emarketing-0-5-85-220.png/512x512bb.jpg" alt="Travel Sort">
+  <div class="stars" id="stars">⭐⭐⭐</div>
+  <h2 id="endH">Level complete!</h2>
+  <p id="endP">Thousands more levels, no timer, and a duck who loves to travel.</p>
+  <button id="cta2">PLAY TRAVEL SORT</button>
+</div></div>
+<div class="tag">Playable ad concept by Dhruv Paleja · not affiliated with Happy Hour Games</div>
+<script>
+// bottom -> top. 4 colours, 4 full bottles + 2 empty.
+const START=[[2,3,1,1],[2,1,1,0],[0,3,3,3],[2,2,0,0],[],[]];
+const CAP=4, STORE="https://apps.apple.com/us/app/travel-sort-color-match/id6751308308";
+let B=START.map(b=>b.slice()), sel=-1, moves=0, busy=false, over=false;
+const board=document.getElementById('board'), hand=document.getElementById('hand');
+const els=[];
+function build(){
+  B.forEach((b,i)=>{
+    const d=document.createElement('div');d.className='bottle';
+    d.innerHTML='<div class="neck"></div><div class="glass"></div><div class="shine"></div>';
+    d.onclick=()=>tap(i);board.appendChild(d);els.push(d);
+  });render();
+}
+function render(){
+  B.forEach((b,i)=>{
+    const g=els[i].querySelector('.glass');g.innerHTML='';
+    b.forEach((c,k)=>{const s=document.createElement('div');s.className='seg c'+c;s.style.bottom=(k*25)+'%';g.appendChild(s)});
+    els[i].classList.toggle('done',b.length===CAP&&b.every(x=>x===b[0]));
+  });
+}
+function topRun(b){if(!b.length)return 0;let n=1;for(let k=b.length-2;k>=0&&b[k]===b[b.length-1];k--)n++;return n}
+function canPour(a,t){const A=B[a],T=B[t];if(!A.length||T.length>=CAP||a===t)return false;return !T.length||T[T.length-1]===A[A.length-1]}
+let ctx;function blip(f){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.8,ctx.currentTime+.18);g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.25);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.26)}catch(e){}}
+function tap(i){
+  if(busy||over)return;hideHand();
+  if(sel<0){if(!B[i].length)return;sel=i;els[i].classList.add('sel');blip(520);return}
+  if(sel===i){els[i].classList.remove('sel');sel=-1;return}
+  if(!canPour(sel,i)){els[sel].classList.remove('sel');sel=B[i].length?i:-1;if(sel>=0)els[sel].classList.add('sel');return}
+  pour(sel,i);
+}
+function pour(a,t){
+  busy=true;const A=B[a],T=B[t];const n=Math.min(topRun(A),CAP-T.length);const c=A[A.length-1];
+  const ea=els[a],et=els[t];const ra=ea.getBoundingClientRect(),rt=et.getBoundingClientRect();
+  const dx=rt.left-ra.left+(rt.left>ra.left?-34:34), dy=rt.top-ra.top-70;
+  ea.style.transition='transform .3s ease';ea.style.zIndex=4;
+  ea.style.transform=`translate(${dx}px,${dy}px) rotate(${rt.left>ra.left?62:-62}deg)`;
+  setTimeout(()=>{
+    const s=document.getElementById('stream');s.className='stream c'+c;
+    s.style.left=(rt.left+rt.width/2-4)+'px';s.style.top=(rt.top-30)+'px';s.style.height=(rt.height*.9)+'px';s.style.opacity=1;blip(330);
+    for(let k=0;k<n;k++){A.pop();T.push(c)}render();
+    setTimeout(()=>{s.style.opacity=0;ea.style.transform='';ea.classList.remove('sel');
+      setTimeout(()=>{ea.style.zIndex='';ea.style.transition='';busy=false;sel=-1;moves++;check()},300)},420);
+  },320);
+}
+function solved(){return B.every(b=>!b.length||(b.length===CAP&&b.every(x=>x===b[0])))}
+function check(){
+  if(solved()){over=true;confetti();setTimeout(()=>showEnd(true),900);return}
+  if(moves>=16){over=true;setTimeout(()=>showEnd(false),500)}
+}
+function showEnd(win){
+  document.getElementById('endH').textContent=win?'Level complete!':'So close!';
+  document.getElementById('stars').textContent=win?'⭐⭐⭐':'⭐⭐';
+  document.getElementById('endP').textContent=win?'Thousands more levels, no timer, and a duck who loves to travel.':'Undo, Shuffle and an Extra Bottle are waiting in the full game.';
+  document.getElementById('end').classList.add('show');
+}
+function confetti(){const cs=['#2f6ae8','#e6382f','#f6c21c','#55c13b'];for(let k=0;k<60;k++){const d=document.createElement('div');d.className='confetti';d.style.background=cs[k%4];d.style.left=Math.random()*100+'%';d.style.top='-20px';document.body.appendChild(d);d.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+40}px) rotate(${Math.random()*720}deg)`}],{duration:1200+Math.random()*1200,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>d.remove()}}
+function open(){if(window.mraid&&mraid.open)mraid.open(STORE);else window.open(STORE,'_blank')}
+document.getElementById('cta').onclick=open;document.getElementById('cta2').onclick=open;
+// tutorial hand: first good move = bottle 3 (blue on top? no) -> pick bottle 0 top (yellow) to empty 4
+function placeHand(i){const r=els[i].getBoundingClientRect();hand.style.left=(r.left+r.width/2-14)+'px';hand.style.top=(r.top+r.height*.55)+'px'}
+let hstep=0,hTimer;function handLoop(){placeHand(hstep?4:0);hstep^=1}
+function hideHand(){hand.style.display='none';clearInterval(hTimer)}
+build();setTimeout(()=>{handLoop();hTimer=setInterval(handLoop,1300)},300);
+setTimeout(()=>{if(!over&&moves===0){/* idle: keep hand */}},8000);
+setTimeout(()=>{if(!over){over=true;showEnd(false)}},45000);
+addEventListener('resize',()=>{if(hand.style.display!=='none')placeHand(hstep?0:4)});
+</script>
+</body>
+</html>
